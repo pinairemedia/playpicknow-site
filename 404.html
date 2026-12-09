@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PickNow</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="/"><img src="/assets/logo.png" alt="PickNow"></a>
+    <nav>
+      <a href="/rules">Official Rules</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/support">Support</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img class="wordmark" src="/assets/logo.png" alt="PickNow">
+      <h1 id="title">Page not found</h1>
+      <p class="lead" id="lead">That page isn't here. Head back to the <a href="/">PickNow home page</a>.</p>
+      <div id="invite" hidden>
+        <!-- TODO-JP: replace this placeholder with Apple's official "Download on the App Store" badge linked to the App Store page. -->
+        <a class="badge-placeholder" href="#" aria-disabled="true">
+          <strong>Download on the App Store</strong>
+          <em class="todo">App Store badge and link go here</em>
+        </a>
+        <p class="muted" style="margin-top:24px">Already have PickNow? <a id="open-app" href="picknow://">Open the app</a>.</p>
+      </div>
+    </section>
+    <script>
+      // Group invite links (playpicknow.com/group/<code>) open the app when it is installed
+      // (see .well-known/apple-app-site-association). Without the app they land here.
+      (function () {
+        var m = location.pathname.match(/^\/group\/([A-Za-z0-9_-]+)\/?$/);
+        if (!m) return;
+        document.title = "Join my PickNow group";
+        document.getElementById("title").textContent = "Join my PickNow group";
+        document.getElementById("lead").textContent =
+          "Get PickNow on your iPhone, then open this invite link again to join the group.";
+        document.getElementById("open-app").href = "picknow://group/" + m[1];
+        document.getElementById("invite").hidden = false;
+      })();
+    </script>
+  </main>
+  <footer class="site">
+    <a href="/rules">Official Rules</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/support">Support</a>
+  </footer>
+</div>
+</body>
+</html>

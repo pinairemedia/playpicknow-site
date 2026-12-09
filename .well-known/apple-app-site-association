@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2QFUX22B7C.com.pinairemedia.picknow"],
+        "components": [
+          { "/": "/group/*", "comment": "Group invite links: the app routes group/:inviteCode to JoinGroup" }
+        ]
+      }
+    ]
+  }
+}
