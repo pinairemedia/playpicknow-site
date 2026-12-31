@@ -9,6 +9,7 @@ The public website for PickNow, served at the root of playpicknow.com.
 | `apple-app-site-association`, `.well-known/` | Lets invite links open the iPhone app. Must be served as `application/json`, with no redirect. |
 | `support/`, `terms-and-conditions/`, `privacy-policy/` | Drafts. The app links to the last two by these exact paths. |
 | `badges/` | Official store badges, from Apple's and Google's own badge servers. Do not recolour, redraw or stretch them. |
+| `zones.js` | Short time zone names worldwide, copied from the app, so show times read "3:00 AM JST". |
 | `page.css` | Styles shared by those three pages. |
 
 ## Before this site is published

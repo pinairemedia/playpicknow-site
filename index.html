@@ -166,6 +166,7 @@
     <p class="marks" id="marks"></p>
   </footer>
 
+  <script src="/zones.js"></script>
   <script>
     // BEFORE LAUNCH: replace IOS_URL with PickNow's real App Store link. The one below is a
     // placeholder that goes nowhere. This site is not published until the app is live.
@@ -301,7 +302,31 @@
       const centralNowAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
       const offset = centralNowAsUtc - Math.floor(now.getTime() / 60000) * 60000;
       const when = new Date(Date.UTC(p.year, p.month - 1, p.day, hour, 0) - offset);
-      return when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+      return localTimeWithZone(when);
+    }
+    // "3:00 AM JST": the device's own time, with the short zone name people there use. Browsers
+    // only name US zones, so elsewhere the name comes from zones.js (the same table the app uses).
+    function localTimeWithZone(when) {
+      const clock = when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      let name = "";
+      try {
+        const part = new Intl.DateTimeFormat("en-US", { hour: "numeric", timeZoneName: "short" })
+          .formatToParts(when).find((x) => x.type === "timeZoneName");
+        name = part ? part.value : "";
+      } catch (e) { /* no name */ }
+      if (!name || /^(GMT|UTC)/i.test(name)) {
+        const zoneId = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const entry = (window.PICKNOW_ZONES || {})[zoneId];
+        if (entry) {
+          const [standard, daylight] = entry.split("/");
+          // Daylight time is when the clock is ahead of the year's smaller offset (both hemispheres).
+          const east = (d) => -d.getTimezoneOffset();
+          const y = when.getFullYear();
+          const base = Math.min(east(new Date(y, 0, 1)), east(new Date(y, 6, 1)));
+          name = daylight && east(when) > base ? daylight : standard;
+        }
+      }
+      return name ? clock + " " + name : clock;
     }
     try {
       document.getElementById("rewind-time").textContent = centralHourToLocal(12);
