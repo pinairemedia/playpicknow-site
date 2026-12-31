@@ -125,6 +125,7 @@
     footer p { margin: 10px 0 0; font-size: 12px; }
     footer .marks { max-width: 60ch; margin: 8px auto 0; font-size: 11px; line-height: 1.4; }
   </style>
+  <script src="/track.js" defer></script>
 </head>
 <body>
   <main>
@@ -185,6 +186,7 @@
       const a = document.createElement("a");
       a.className = "badge";
       a.href = url;
+      a.addEventListener("click", function () { if (window.picknowTrack) window.picknowTrack("site_store_tap", { store: alt.indexOf("Google") >= 0 ? "google" : "apple" }); });
       const img = document.createElement("img");
       img.src = src; img.alt = alt; img.width = width; img.height = height;
       a.appendChild(img);
@@ -227,6 +229,7 @@
 
     function openNotify(device) {
       notifyDevice = device;
+      if (window.picknowTrack) window.picknowTrack("site_alert_opened", { device: device });
       document.getElementById("notify-title").textContent = "Coming soon to " + device;
       msg.textContent = "";
       msg.style.color = "";
@@ -271,6 +274,7 @@
           body: JSON.stringify({ phone, device: notifyDevice.toLowerCase(), consent: true, company: form.company.value }),
         });
         if (!res.ok) throw new Error(String(res.status));
+        if (window.picknowTrack) window.picknowTrack("site_alert_sent", { device: notifyDevice });
         msg.style.color = "#86efac";
         msg.textContent = "You're on the list. We'll text you once, on launch day.";
         go.hidden = true;

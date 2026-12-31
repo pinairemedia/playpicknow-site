@@ -30,3 +30,7 @@ python3 -m http.server 4173 --directory .
 ```
 
 Then open http://localhost:4173.
+
+## Measurement
+
+`track.js` records page views, store button taps and launch-alert sign-ups into the app's `analytics_events` table. It is switched off until `API_URL` and `API_KEY` at the top of that file are filled in (the Supabase project address and its public key), and it needs the app's `analytics_events` migration to be live. It sets no cookies and never sends the phone number typed into the launch-alert box.
