@@ -8,6 +8,7 @@ The public website for PickNow, served at the root of playpicknow.com.
 | `join/index.html` | Friend invite page (`/join?ref=CODE`). Opens the app if it is installed. |
 | `apple-app-site-association`, `.well-known/` | Lets invite links open the iPhone app. Must be served as `application/json`, with no redirect. |
 | `support/`, `terms-and-conditions/`, `privacy-policy/` | Drafts. The app links to the last two by these exact paths. |
+| `badges/` | Official store badges, from Apple's and Google's own badge servers. Do not recolour, redraw or stretch them. |
 | `page.css` | Styles shared by those three pages. |
 
 ## Before this site is published
