@@ -14,11 +14,13 @@
   <!--
     Hosted at the root of playpicknow.com.
     /            this page
+    /support, /terms-and-conditions, /privacy-policy
+                 the app links to the last two by these exact paths
     /join        friend invite page (?ref= is the friend's code)
     /.well-known/apple-app-site-association
                  must be served as application/json, with no redirect
-    Store links: fill in IOS_URL and ANDROID_URL at the bottom of this file
-    when each listing is live. Empty means "coming soon".
+    Store links: IOS_URL and ANDROID_URL at the bottom of this file. IOS_URL is a
+    placeholder that must be replaced before this site is published.
   -->
   <style>
     :root {
@@ -41,13 +43,16 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 46%, var(--navy) 100%);
       min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    main { text-align: center; }
+    /* One screen: everything centred, links at the foot. */
+    main { text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px 0 24px; }
 
     /* Top: logo, tagline, one line, the buttons. */
-    .hero { padding: clamp(56px, 11vh, 120px) 24px 0; }
+    .hero { padding: 0 24px; }
     .logo { width: min(300px, 70vw); height: auto; display: block; margin: 0 auto; }
     .tagline {
       margin: 18px 0 0;
@@ -78,6 +83,36 @@
     .store.soon { background: var(--pill); color: #fff; border: 1px solid var(--edge); }
     .store.soon small { color: var(--gold); opacity: 1; }
 
+    button.store { font: inherit; cursor: pointer; }
+    button.store.soon:hover { border-color: var(--gold); }
+    button.store:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    /* "Text me at launch" popup, shown while a store link is not live yet. */
+    dialog {
+      width: min(400px, calc(100% - 32px)); padding: 26px 24px 22px;
+      border: 1px solid var(--edge); border-radius: 22px;
+      background: var(--pill); color: #fff; text-align: center;
+    }
+    dialog::backdrop { background: rgba(2, 10, 22, 0.72); }
+    dialog h2 { margin: 0; font-size: 21px; font-weight: 800; }
+    dialog p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
+    dialog label { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; text-align: left; color: var(--soft); }
+    dialog input[type=tel] {
+      width: 100%; margin-top: 6px; padding: 13px 16px; font: inherit; font-size: 18px;
+      color: #fff; background: var(--navy); border: 1px solid var(--edge); border-radius: 12px;
+    }
+    dialog input[type=tel]:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+    dialog .trap { position: absolute; left: -9999px; }
+    dialog .go {
+      width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 999px;
+      background: var(--gold); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+    }
+    dialog .go[disabled] { opacity: 0.6; cursor: default; }
+    dialog .close { margin-top: 10px; background: none; border: 0; color: var(--soft); font: inherit; font-size: 15px; padding: 8px 14px; cursor: pointer; }
+    dialog .fine { font-size: 12px; line-height: 1.45; color: var(--faint); margin-top: 12px; }
+    dialog .fine a { color: inherit; }
+    dialog .msg { min-height: 20px; margin-top: 10px; font-size: 14px; color: #fca5a5; }
+
     /* The two shows, in the visitor's own time. */
     .shows { margin: 34px auto 0; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; padding: 0 24px; }
     .show { font-size: 15px; font-weight: 600; color: var(--soft); }
@@ -86,39 +121,11 @@
     .show.pulse b { color: var(--pulse); }
     .weekdays { margin: 8px 0 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
 
-    /* A tilted row of phones. */
-    .phones {
-      margin-top: clamp(44px, 8vh, 80px);
-      display: flex; justify-content: center; gap: clamp(12px, 2.4vw, 28px);
-      padding: 40px 0 30px;
-    }
-    .phone {
-      flex: none;
-      width: clamp(150px, 21vw, 236px);
-      aspect-ratio: 1206 / 2060;
-      border-radius: clamp(22px, 3vw, 34px);
-      border: 5px solid #06142a;
-      outline: 1px solid var(--edge);
-      overflow: hidden;
-      background: var(--navy);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-      transform: rotate(8deg);
-    }
-    .phone:nth-child(odd) { margin-top: 34px; }
-    .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-
-    /* One short paragraph. */
-    .what { padding: clamp(40px, 8vh, 80px) 24px 0; }
-    .what h2 { margin: 0; font-size: clamp(22px, 3.2vw, 28px); font-weight: 800; letter-spacing: -0.01em; }
-    .what p { margin: 14px auto 0; max-width: 46ch; font-size: clamp(17px, 2.2vw, 19px); line-height: 1.55; color: var(--soft); }
-
-    footer { text-align: center; padding: clamp(48px, 9vh, 90px) 24px 36px; font-size: 13px; color: var(--faint); }
-    footer a { color: inherit; }
-
-    @media (max-width: 640px) {
-      .phones { justify-content: flex-start; padding-left: 8vw; }
-      .phone { width: 46vw; }
-    }
+    footer { text-align: center; padding: 20px 24px 30px; font-size: 14px; color: var(--faint); }
+    footer nav { display: flex; gap: 26px; justify-content: center; }
+    footer a { color: var(--soft); text-decoration: none; padding: 6px 0; }
+    footer a:hover, footer a:focus-visible { color: #fff; text-decoration: underline; }
+    footer p { margin: 10px 0 0; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -135,33 +142,49 @@
       <span class="show pulse"><b>The Pulse</b> · <span id="pulse-time">8pm Central</span></span>
     </div>
     <p class="weekdays">Every weekday</p>
-
-    <div class="phones" aria-hidden="true">
-      <div class="phone"><img src="/img/lobby.jpg" alt="" loading="lazy"></div>
-      <div class="phone"><img src="/img/intro.jpg" alt="" loading="lazy"></div>
-      <div class="phone"><img src="/img/leaderboard.jpg" alt="" loading="lazy"></div>
-      <div class="phone"><img src="/img/results.jpg" alt="" loading="lazy"></div>
-    </div>
-
-    <section class="what">
-      <h2>What is PickNow?</h2>
-      <p>Two live trivia shows every weekday. Seven questions, one host, and everyone on the same clock. The faster you answer, the more you score. Follow your friends and see who's in the lobby with you.</p>
-    </section>
   </main>
 
-  <footer>© 2026 Pinaire Media</footer>
+  <dialog id="notify" aria-labelledby="notify-title">
+    <form id="notify-form" novalidate>
+      <h2 id="notify-title">Coming soon</h2>
+      <p id="notify-sub">Get one text the day it lands.</p>
+      <label for="notify-phone">Mobile number</label>
+      <input id="notify-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-1234" required>
+      <input class="trap" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" id="notify-msg" role="alert"></p>
+      <button class="go" id="notify-go" type="submit">Text me at launch</button>
+      <p class="fine">By tapping the button you agree to get one text from PickNow when the app is available. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+      <button class="close" type="button" id="notify-close">Not now</button>
+    </form>
+  </dialog>
+
+  <footer>
+    <nav aria-label="Site">
+      <a href="/support/">support</a>
+      <a href="/terms-and-conditions/">terms</a>
+      <a href="/privacy-policy/">privacy</a>
+    </nav>
+    <p>© 2026 Pinaire Media</p>
+  </footer>
 
   <script>
-    // Paste each store link here when its listing is live. Empty means "coming soon".
-    // Do not point these at another app.
-    const IOS_URL = "";
+    // BEFORE LAUNCH: replace IOS_URL with PickNow's real App Store link. The one below is a
+    // placeholder that goes nowhere. This site is not published until the app is live.
+    // ANDROID_URL stays empty until there is a Google Play listing; while it is empty the
+    // Android button opens the "text me at launch" popup. Do not point these at another app.
+    const IOS_URL = "https://apps.apple.com/app/idREPLACE_BEFORE_LAUNCH";
     const ANDROID_URL = "";
+
+    // Where "Text me at launch" sign-ups are sent. Empty until the waitlist is switched on;
+    // while empty, the popup says sign-ups are not open yet and sends nothing.
+    const WAITLIST_URL = "";
 
     const get = document.getElementById("get");
     function storeButton(url, device) {
-      const el = document.createElement(url ? "a" : "span");
+      const el = document.createElement(url ? "a" : "button");
       el.className = url ? "store" : "store soon";
       if (url) el.href = url;
+      else { el.type = "button"; el.addEventListener("click", () => openNotify(device)); }
       const small = document.createElement("small");
       small.textContent = url ? "Download for" : "Coming soon to";
       const b = document.createElement("b");
@@ -171,6 +194,71 @@
     }
     storeButton(IOS_URL.trim(), "iPhone");
     storeButton(ANDROID_URL.trim(), "Android");
+
+    // The popup: one phone number, one text on launch day.
+    const dlg = document.getElementById("notify");
+    const form = document.getElementById("notify-form");
+    const phoneInput = document.getElementById("notify-phone");
+    const msg = document.getElementById("notify-msg");
+    const go = document.getElementById("notify-go");
+    let notifyDevice = "";
+
+    function openNotify(device) {
+      notifyDevice = device;
+      document.getElementById("notify-title").textContent = "Coming soon to " + device;
+      msg.textContent = "";
+      msg.style.color = "";
+      go.disabled = false;
+      go.hidden = false;
+      go.textContent = "Text me at launch";
+      dlg.showModal();
+      phoneInput.focus();
+    }
+    document.getElementById("notify-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+    // US and Canada numbers may be typed without +1; any other country needs its + code.
+    function normalizePhone(raw) {
+      const t = String(raw || "").trim();
+      const digits = t.replace(/\D/g, "");
+      if (t.startsWith("+")) return digits.length >= 8 && digits.length <= 15 ? "+" + digits : "";
+      if (digits.length === 10) return "+1" + digits;
+      if (digits.length === 11 && digits.startsWith("1")) return "+" + digits;
+      return "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.style.color = "";
+      const phone = normalizePhone(phoneInput.value);
+      if (!phone) {
+        msg.textContent = "Enter a mobile number. Outside the US and Canada, start with + and your country code.";
+        phoneInput.focus();
+        return;
+      }
+      if (!WAITLIST_URL) {
+        msg.textContent = "Sign-ups aren't open yet. Check back soon.";
+        return;
+      }
+      go.disabled = true;
+      go.textContent = "Sending…";
+      try {
+        const res = await fetch(WAITLIST_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone, device: notifyDevice.toLowerCase(), consent: true, company: form.company.value }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        msg.style.color = "#86efac";
+        msg.textContent = "You're on the list. We'll text you once, on launch day.";
+        go.hidden = true;
+        phoneInput.value = "";
+      } catch (err) {
+        go.disabled = false;
+        go.textContent = "Text me at launch";
+        msg.textContent = "That didn't go through. Please try again.";
+      }
+    });
 
     // iPhone visitors get Apple's own "open in the App Store" banner once the listing exists.
     const idMatch = IOS_URL.match(/\/id(\d+)/);
