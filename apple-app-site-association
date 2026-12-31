@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "2QFUX22B7C.com.pinairemedia.picknow",
+        "paths": ["/join", "/join/*", "/group/*"]
+      },
+      {
+        "appIDs": ["2QFUX22B7C.com.pinairemedia.picknow"],
+        "components": [
+          { "/": "/join", "comment": "Friend invite, with or without ?ref=" },
+          { "/": "/join/*" },
+          { "/": "/group/*", "comment": "Group invite" }
+        ]
+      }
+    ]
+  }
+}
