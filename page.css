@@ -43,3 +43,5 @@ footer nav { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap;
 footer a { color: var(--soft); text-decoration: none; padding: 6px 0; }
 footer a:hover, footer a:focus-visible { color: #fff; text-decoration: underline; }
 footer p { margin: 10px 0 0; font-size: 12px; color: var(--faint); }
+/* A label line that introduces a list of steps. */
+.card ol + p, .card p + p { margin-top: 14px; }
