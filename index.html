@@ -75,17 +75,14 @@
     .badge { display: inline-block; line-height: 0; border-radius: 9px; }
     .badge img { height: 54px; width: auto; display: block; }
     .badge:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    /* "Coming soon" is our own button, shaped to sit beside a badge. It is not a store badge. */
-    .store {
-      display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
-      height: 54px; padding: 0 18px; border-radius: 9px; line-height: 1.15; text-align: left;
-      background: var(--pill); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+    /* Android before its listing exists: Google's badge as a button that opens the launch-text
+       popup, with a small "coming soon" under it so nobody expects the store (JP, 2026-12-31). */
+    .soon { position: relative; display: inline-flex; line-height: 0; }
+    button.badge { padding: 0; border: 0; background: none; cursor: pointer; }
+    .soon span {
+      position: absolute; left: 0; right: 0; top: calc(100% + 5px);
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); line-height: 1.2; text-align: center;
     }
-    .store small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
-    .store b { font-size: 18px; font-weight: 700; }
-    button.store { font: inherit; cursor: pointer; }
-    button.store:hover { border-color: var(--gold); }
-    button.store:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
     /* "Text me at launch" popup, shown while a store link is not live yet. */
     dialog {
@@ -114,7 +111,7 @@
     dialog .msg { min-height: 20px; margin-top: 10px; font-size: 14px; color: #fca5a5; }
 
     /* The two shows, in the visitor's own time. */
-    .shows { margin: 34px auto 0; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; padding: 0 24px; }
+    .shows { margin: 46px auto 0; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; padding: 0 24px; }
     .show { font-size: 15px; font-weight: 600; color: var(--soft); }
     .show b { font-weight: 800; }
     .show.rewind b { color: var(--rewind); }
@@ -192,26 +189,31 @@
       a.appendChild(img);
       get.appendChild(a);
     }
-    function comingSoon(device) {
-      const el = document.createElement("button");
-      el.type = "button";
-      el.className = "store";
-      el.addEventListener("click", () => openNotify(device));
-      const small = document.createElement("small");
-      small.textContent = "Coming soon to";
-      const b = document.createElement("b");
-      b.textContent = device;
-      el.append(small, b);
-      get.appendChild(el);
+    function comingSoonBadge(device, src, alt, width, height) {
+      const wrap = document.createElement("span");
+      wrap.className = "soon";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "badge";
+      btn.setAttribute("aria-label", "Coming soon to " + device + ". Get a text at launch.");
+      btn.addEventListener("click", () => openNotify(device));
+      const img = document.createElement("img");
+      img.src = src; img.alt = ""; img.width = width; img.height = height;
+      btn.appendChild(img);
+      const note = document.createElement("span");
+      note.textContent = "Coming soon";
+      note.setAttribute("aria-hidden", "true");
+      wrap.append(btn, note);
+      get.appendChild(wrap);
     }
     storeBadge(IOS_URL.trim(), "/badges/app-store.svg", "Download on the App Store", 162, 54);
     marks.push("Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.");
     if (ANDROID_URL.trim()) {
       storeBadge(ANDROID_URL.trim(), "/badges/google-play.png", "Get it on Google Play", 181, 54);
-      marks.push("Google Play and the Google Play logo are trademarks of Google LLC.");
     } else {
-      comingSoon("Android");
+      comingSoonBadge("Android", "/badges/google-play.png", "Get it on Google Play", 181, 54);
     }
+    marks.push("Google Play and the Google Play logo are trademarks of Google LLC.");
     document.getElementById("marks").textContent = marks.join(" ");
 
     // The popup: one phone number, one text on launch day.
