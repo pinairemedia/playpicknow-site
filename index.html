@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PickNow · Play the Day</title>
+  <meta name="description" content="Two live trivia shows, 5 days a week. Seven questions, one host, everyone playing at the same moment.">
+  <meta name="theme-color" content="#041830">
+  <meta property="og:title" content="PickNow · Play the Day">
+  <meta property="og:description" content="Two live trivia shows, 5 days a week. Seven questions, one host, everyone playing at the same moment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playpicknow.com/">
+  <link rel="icon" href="/favicon.png">
+  <!--
+    Hosted at the root of playpicknow.com.
+    /            this page
+    /support, /terms-and-conditions, /privacy-policy
+                 the app links to the last two by these exact paths
+    /join        friend invite page (?ref= is the friend's code)
+    /.well-known/apple-app-site-association
+                 must be served as application/json, with no redirect
+    Store links: IOS_URL and ANDROID_URL at the bottom of this file. IOS_URL is a
+    placeholder that must be replaced before this site is published.
+  -->
+  <style>
+    :root {
+      --navy: #041830;
+      --navy-mid: #0e3868;
+      --pill: #0d1f3c;
+      --edge: #1e3a5f;
+      --gold: #feca02;
+      --rewind: #01f6fc;
+      --pulse: #c084fc;
+      --ink: #111827;
+      --soft: rgba(255, 255, 255, 0.66);
+      --faint: rgba(255, 255, 255, 0.4);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--navy); }
+    body {
+      margin: 0;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 46%, var(--navy) 100%);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* One screen: everything centred, links at the foot. */
+    main { text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px 0 24px; }
+
+    /* Top: logo, tagline, one line, the buttons. */
+    .hero { padding: 0 24px; }
+    .logo { width: min(300px, 70vw); height: auto; display: block; margin: 0 auto; }
+    .tagline {
+      margin: 18px 0 0;
+      font-size: clamp(20px, 3.4vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-shadow: 0 0 1px var(--gold), 0 1px 0 var(--gold), 0 -1px 0 var(--gold), 1px 0 0 var(--gold), -1px 0 0 var(--gold);
+    }
+    .lede {
+      margin: 16px auto 0;
+      max-width: 30ch;
+      font-size: clamp(18px, 2.6vw, 22px);
+      line-height: 1.4;
+      color: var(--soft);
+    }
+    /* Store buttons. Live ones are the official Apple and Google badges, used unaltered.
+       Apple asks for at least 40px height and clear space of a quarter of the height. */
+    .get { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; }
+    .badge { display: inline-block; line-height: 0; border-radius: 9px; }
+    .badge img { height: 54px; width: auto; display: block; }
+    .badge:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    /* Android before its listing exists: Google's badge as a button that opens the launch-text
+       popup, with a small "get notified at launch" under it so nobody expects the store (JP, 2026-12-31). */
+    .soon { position: relative; display: inline-flex; line-height: 0; }
+    button.badge { padding: 0; border: 0; background: none; cursor: pointer; }
+    .soon span {
+      position: absolute; left: -24px; right: -24px; top: calc(100% + 6px); white-space: nowrap;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); line-height: 1.2; text-align: center;
+    }
+
+    /* "Text me at launch" popup, shown while a store link is not live yet. */
+    dialog {
+      width: min(400px, calc(100% - 32px)); padding: 26px 24px 22px;
+      border: 1px solid var(--edge); border-radius: 22px;
+      background: var(--pill); color: #fff; text-align: center;
+    }
+    dialog::backdrop { background: rgba(2, 10, 22, 0.72); }
+    dialog h2 { margin: 0; font-size: 21px; font-weight: 800; }
+    dialog p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
+    dialog label { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; text-align: left; color: var(--soft); }
+    dialog input[type=tel] {
+      width: 100%; margin-top: 6px; padding: 13px 16px; font: inherit; font-size: 18px;
+      color: #fff; background: var(--navy); border: 1px solid var(--edge); border-radius: 12px;
+    }
+    dialog input[type=tel]:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+    dialog .trap { position: absolute; left: -9999px; }
+    dialog .go {
+      width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 999px;
+      background: var(--gold); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+    }
+    dialog .go[disabled] { opacity: 0.6; cursor: default; }
+    dialog .close { margin-top: 10px; background: none; border: 0; color: var(--soft); font: inherit; font-size: 15px; padding: 8px 14px; cursor: pointer; }
+    dialog .fine { font-size: 12px; line-height: 1.45; color: var(--faint); margin-top: 12px; }
+    dialog .fine a { color: inherit; }
+    dialog .msg { min-height: 20px; margin-top: 10px; font-size: 14px; color: #fca5a5; }
+
+    /* The two shows, in the visitor's own time. */
+    .shows { margin: 46px auto 0; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; padding: 0 24px; }
+    .show { font-size: 15px; font-weight: 600; color: var(--soft); }
+    .show b { font-weight: 800; }
+    .show.rewind b { color: var(--rewind); }
+    .show.pulse b { color: var(--pulse); }
+    .weekdays { margin: 8px 0 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+
+    footer { text-align: center; padding: 20px 24px 30px; font-size: 14px; color: var(--faint); }
+    footer nav { display: flex; gap: 26px; justify-content: center; }
+    footer a { color: var(--soft); text-decoration: none; padding: 6px 0; }
+    footer a:hover, footer a:focus-visible { color: #fff; text-decoration: underline; }
+    footer p { margin: 10px 0 0; font-size: 12px; }
+    footer .marks { max-width: 60ch; margin: 8px auto 0; font-size: 11px; line-height: 1.4; }
+  </style>
+  <script src="/track.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <img class="logo" src="/logo.png" alt="PickNow" width="640" height="213">
+      <p class="tagline">PLAY THE DAY</p>
+      <h1 class="lede">Live trivia. Everyone plays at the same moment.</h1>
+      <div class="get" id="get"></div>
+    </section>
+
+    <div class="shows">
+      <span class="show rewind"><b>The Rewind</b> · <span id="rewind-time">noon Central</span></span>
+      <span class="show pulse"><b>The Pulse</b> · <span id="pulse-time">8pm Central</span></span>
+    </div>
+    <p class="weekdays">5 days a week</p>
+  </main>
+
+  <dialog id="notify" aria-labelledby="notify-title">
+    <form id="notify-form" novalidate>
+      <h2 id="notify-title">Coming soon</h2>
+      <p id="notify-sub">Get one text the day it lands.</p>
+      <label for="notify-phone">Mobile number</label>
+      <input id="notify-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-1234" required>
+      <input class="trap" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" id="notify-msg" role="alert"></p>
+      <button class="go" id="notify-go" type="submit">Text me at launch</button>
+      <p class="fine">By tapping the button you agree to get one text from PickNow when the app is available. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+      <button class="close" type="button" id="notify-close">Not now</button>
+    </form>
+  </dialog>
+
+  <footer>
+    <nav aria-label="Site">
+      <a href="/support/">support</a>
+      <a href="/terms-and-conditions/">terms</a>
+      <a href="/privacy-policy/">privacy</a>
+    </nav>
+    <p>© 2026 Pinaire Media</p>
+    <p class="marks" id="marks"></p>
+  </footer>
+
+  <script src="/zones.js"></script>
+  <script>
+    // BEFORE LAUNCH: replace IOS_URL with PickNow's real App Store link. The one below is a
+    // placeholder that goes nowhere. This site is not published until the app is live.
+    // ANDROID_URL stays empty until there is a Google Play listing; while it is empty the
+    // Android button opens the "text me at launch" popup. Do not point these at another app.
+    const IOS_URL = "https://apps.apple.com/app/idREPLACE_BEFORE_LAUNCH";
+    const ANDROID_URL = "";
+
+    // Where "Text me at launch" sign-ups are sent. Empty until the waitlist is switched on;
+    // while empty, the popup says sign-ups are not open yet and sends nothing.
+    const WAITLIST_URL = "";
+
+    const get = document.getElementById("get");
+    const marks = [];
+    function storeBadge(url, src, alt, width, height) {
+      const a = document.createElement("a");
+      a.className = "badge";
+      a.href = url;
+      a.addEventListener("click", function () { if (window.picknowTrack) window.picknowTrack("site_store_tap", { store: alt.indexOf("Google") >= 0 ? "google" : "apple" }); });
+      const img = document.createElement("img");
+      img.src = src; img.alt = alt; img.width = width; img.height = height;
+      a.appendChild(img);
+      get.appendChild(a);
+    }
+    function comingSoonBadge(device, src, alt, width, height) {
+      const wrap = document.createElement("span");
+      wrap.className = "soon";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "badge";
+      btn.setAttribute("aria-label", "Coming soon to " + device + ". Get a text at launch.");
+      btn.addEventListener("click", () => openNotify(device));
+      const img = document.createElement("img");
+      img.src = src; img.alt = ""; img.width = width; img.height = height;
+      btn.appendChild(img);
+      const note = document.createElement("span");
+      note.textContent = "Get notified at launch";
+      note.setAttribute("aria-hidden", "true");
+      wrap.append(btn, note);
+      get.appendChild(wrap);
+    }
+    storeBadge(IOS_URL.trim(), "/badges/app-store.svg", "Download on the App Store", 162, 54);
+    marks.push("Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.");
+    if (ANDROID_URL.trim()) {
+      storeBadge(ANDROID_URL.trim(), "/badges/google-play.png", "Get it on Google Play", 181, 54);
+    } else {
+      comingSoonBadge("Android", "/badges/google-play.png", "Get it on Google Play", 181, 54);
+    }
+    marks.push("Google Play and the Google Play logo are trademarks of Google LLC.");
+    document.getElementById("marks").textContent = marks.join(" ");
+
+    // The popup: one phone number, one text on launch day.
+    const dlg = document.getElementById("notify");
+    const form = document.getElementById("notify-form");
+    const phoneInput = document.getElementById("notify-phone");
+    const msg = document.getElementById("notify-msg");
+    const go = document.getElementById("notify-go");
+    let notifyDevice = "";
+
+    function openNotify(device) {
+      notifyDevice = device;
+      if (window.picknowTrack) window.picknowTrack("site_alert_opened", { device: device });
+      document.getElementById("notify-title").textContent = "Coming soon to " + device;
+      msg.textContent = "";
+      msg.style.color = "";
+      go.disabled = false;
+      go.hidden = false;
+      go.textContent = "Text me at launch";
+      dlg.showModal();
+      phoneInput.focus();
+    }
+    document.getElementById("notify-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+    // US and Canada numbers may be typed without +1; any other country needs its + code.
+    function normalizePhone(raw) {
+      const t = String(raw || "").trim();
+      const digits = t.replace(/\D/g, "");
+      if (t.startsWith("+")) return digits.length >= 8 && digits.length <= 15 ? "+" + digits : "";
+      if (digits.length === 10) return "+1" + digits;
+      if (digits.length === 11 && digits.startsWith("1")) return "+" + digits;
+      return "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.style.color = "";
+      const phone = normalizePhone(phoneInput.value);
+      if (!phone) {
+        msg.textContent = "Enter a mobile number. Outside the US and Canada, start with + and your country code.";
+        phoneInput.focus();
+        return;
+      }
+      if (!WAITLIST_URL) {
+        msg.textContent = "Sign-ups aren't open yet. Check back soon.";
+        return;
+      }
+      go.disabled = true;
+      go.textContent = "Sending…";
+      try {
+        const res = await fetch(WAITLIST_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone, device: notifyDevice.toLowerCase(), consent: true, company: form.company.value }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        if (window.picknowTrack) window.picknowTrack("site_alert_sent", { device: notifyDevice });
+        msg.style.color = "#86efac";
+        msg.textContent = "You're on the list. We'll text you once, on launch day.";
+        go.hidden = true;
+        phoneInput.value = "";
+      } catch (err) {
+        go.disabled = false;
+        go.textContent = "Text me at launch";
+        msg.textContent = "That didn't go through. Please try again.";
+      }
+    });
+
+    // iPhone visitors get Apple's own "open in the App Store" banner once the listing exists.
+    const idMatch = IOS_URL.match(/\/id(\d+)/);
+    if (idMatch) {
+      const meta = document.createElement("meta");
+      meta.name = "apple-itunes-app";
+      meta.content = "app-id=" + idMatch[1];
+      document.head.appendChild(meta);
+    }
+
+    // Show times in the visitor's own time zone. The shows run on Central time.
+    function centralHourToLocal(hour) {
+      const now = new Date();
+      const p = {};
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago", hourCycle: "h23",
+        year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric",
+      }).formatToParts(now).forEach((x) => { p[x.type] = Number(x.value); });
+      const centralNowAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+      const offset = centralNowAsUtc - Math.floor(now.getTime() / 60000) * 60000;
+      const when = new Date(Date.UTC(p.year, p.month - 1, p.day, hour, 0) - offset);
+      return localTimeWithZone(when);
+    }
+    // "3:00 AM JST": the device's own time, with the short zone name people there use. Browsers
+    // only name US zones, so elsewhere the name comes from zones.js (the same table the app uses).
+    function localTimeWithZone(when) {
+      const clock = when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      let name = "";
+      try {
+        const part = new Intl.DateTimeFormat("en-US", { hour: "numeric", timeZoneName: "short" })
+          .formatToParts(when).find((x) => x.type === "timeZoneName");
+        name = part ? part.value : "";
+      } catch (e) { /* no name */ }
+      if (!name || /^(GMT|UTC)/i.test(name)) {
+        const zoneId = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const entry = (window.PICKNOW_ZONES || {})[zoneId];
+        if (entry) {
+          const [standard, daylight] = entry.split("/");
+          // Daylight time is when the clock is ahead of the year's smaller offset (both hemispheres).
+          const east = (d) => -d.getTimezoneOffset();
+          const y = when.getFullYear();
+          const base = Math.min(east(new Date(y, 0, 1)), east(new Date(y, 6, 1)));
+          name = daylight && east(when) > base ? daylight : standard;
+        }
+      }
+      return name ? clock + " " + name : clock;
+    }
+    try {
+      document.getElementById("rewind-time").textContent = centralHourToLocal(12);
+      document.getElementById("pulse-time").textContent = centralHourToLocal(20);
+    } catch (e) { /* keep the Central wording */ }
+  </script>
+</body>
+</html>
