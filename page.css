@@ -26,7 +26,7 @@ h1 { margin: 0; font-size: clamp(28px, 5vw, 36px); font-weight: 800; letter-spac
 h2 { margin: 38px 0 0; font-size: 19px; font-weight: 800; }
 p, li { font-size: 16.5px; line-height: 1.6; color: var(--soft); }
 p { margin: 12px 0 0; }
-ul { margin: 10px 0 0; padding-left: 22px; }
+ul, ol { margin: 10px 0 0; padding-left: 22px; }
 li { margin-top: 6px; }
 b, strong { color: #fff; font-weight: 700; }
 a { color: var(--gold); text-underline-offset: 3px; }
